@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Created on Mon Jan  5 22:37:19 2026
+
+@author: chris
+"""
+#Rgresion con arboles de desicion
+
+import numpy as np
+import matplotlib.pyplot as plt
+import pandas as pd
+
+path = "/home/chris/Documents/Code/python/maching_learning_course/machinelearning-az/update/Part 2 - Regression/Section 8 - Decision Tree Regression/Python/Position_Salaries.csv"
+
+#importar el dataset
+dataset = pd.read_csv(path)
+
+X = dataset.iloc[:, 1:2].values
+y = dataset.iloc[:, 2].values
+
+
+#Dividir el dataset en conjunto de entramineto y conjunto de test
+"""
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test =  train_test_split(
+        X,
+        y,
+        test_size=0.2,
+        random_state=0
+    )
+"""
+
+#Escalado de variables
+#from sklearn.preprocessing import StandardScaler
+#sc_X = StandardScaler()
+#_train = sc_X.fit_transform(X_train)
+#X_test = sc_X.transform(X_test) 
+
+#Ajustar la regresion con el datset
+from sklearn.tree import DecisionTreeRegressor
+regression = DecisionTreeRegressor(random_state=0 )
+regression.fit(X, y)
+
+
+#Prediccion de nuestros modelos
+y_pred = regression.predict([[6.2]])
+
+#Visualizacon de los resultados del modelo polinomico
+X_grid = np.arange(min(X), max(X), 0.1)
+X_grid = X_grid.reshape(len(X_grid), 1)
+plt.scatter(X, y, color = "red")
+plt.plot(X, regression.predict(X), color = "blue")
+plt.title("Modelo de regresion polinomica ")
+plt.xlabel("Posicion del empleado")
+plt.ylabel("Sueldo en $")
+plt.show()
